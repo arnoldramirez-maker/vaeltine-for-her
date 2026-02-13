@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    height:100vh;
+    background:#0f172a;
+    font-family:'Inter', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    overflow:hidden;
+}
+
+.wrapper {
+    width:520px;
+    height:420px;
+    position:relative;
+}
+
+.slide {
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#111827;
+    border-radius:16px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    transition:0.6s ease;
+}
+
+.hidden {
+    transform:translateX(100%);
+    opacity:0;
+}
+
+h1 {
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+p {
+    line-height:1.6;
+    color:#cbd5e1;
+}
+
+.buttons {
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+
+button {
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s ease;
+}
+
+.yes {
+    background:#6366f1;
+    color:white;
+}
+
+.yes:hover {
+    background:#4f46e5;
+}
+
+.no {
+    background:#1f2937;
+    color:#94a3b8;
+}
+
+.status {
+    margin-top:20px;
+    font-size:14px;
+    color:#34d399;
+    opacity:0;
+    transition:0.4s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Slide 1 -->
+    <div class="slide" id="slide1">
+        <h1>Hey.</h1>
+        <p>
+            I wanted to ask you something simple.
+        </p>
+        <p style="margin-top:10px;">
+            Will you be my Valentine?
+        </p>
+
+        <div class="buttons">
+            <button class="yes" onclick="accept()">Yes</button>
+            <button class="no">No</button>
+        </div>
+
+        <div class="status" id="status">✔ Response recorded.</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide hidden" id="slide2">
+        <h1>A Letter For You</h1>
+        <p>
+            I’m really glad you said yes.
+        </p>
+        <p style="margin-top:10px;">
+            I don’t need anything dramatic.
+            I just wanted you to know that I genuinely like you,
+            and I’m looking forward to spending time with you.
+        </p>
+    </div>
+
+</div>
+
+<script>
+function accept() {
+    // Save response
+    localStorage.setItem("valentineResponse", "yes");
+
+    // Show confirmation text
+    const status = document.getElementById("status");
+    status.style.opacity = 1;
+
+    // Slide transition
+    setTimeout(() => {
+        document.getElementById("slide1").classList.add("hidden");
+        document.getElementById("slide2").classList.remove("hidden");
+    }, 800);
+}
+
+// Optional: check if already accepted before
+window.onload = function() {
+    const saved = localStorage.getItem("valentineResponse");
+    if (saved === "yes") {
+        document.getElementById("slide1").classList.add("hidden");
+        document.getElementById("slide2").classList.remove("hidden");
+    }
+}
+</script>
+
+</body>
+</html>
